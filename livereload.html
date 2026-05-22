@@ -1,0 +1,14 @@
+<script>
+(function () {
+  var ts = null;
+  setInterval(function () {
+    fetch(window.location.href, { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) {
+        var lm = r.headers.get('last-modified');
+        if (ts !== null && lm !== ts) { window.location.reload(); }
+        ts = lm;
+      })
+      .catch(function () {});
+  }, 1000);
+})();
+</script>

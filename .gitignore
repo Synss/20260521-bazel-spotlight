@@ -1,0 +1,4 @@
+node_modules/
+plantuml-images/
+slides*.html
+.direnv/

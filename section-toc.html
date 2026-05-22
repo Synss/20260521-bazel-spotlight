@@ -1,0 +1,36 @@
+<script>
+(function () {
+  Reveal.on('ready', function () {
+    // With --slide-level=3, each ## section becomes a horizontal column
+    // whose first nested <section> is the section title slide.
+    document.querySelectorAll('.slides > section').forEach(function (col) {
+      var nested = Array.prototype.slice.call(
+        col.querySelectorAll(':scope > section')
+      );
+      if (nested.length < 2) return;
+
+      var titleSlide = nested[0];
+      if (!titleSlide.querySelector('h2')) return;
+
+      var items = [];
+      nested.slice(1).forEach(function (slide) {
+        var h3 = slide.querySelector(':scope > h3');
+        if (h3) {
+          var text = h3.textContent.trim();
+          if (text !== items[items.length - 1]) items.push(text);
+        }
+      });
+      if (items.length === 0) return;
+
+      var ul = document.createElement('ul');
+      ul.className = 'section-toc';
+      items.forEach(function (text) {
+        var li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+      titleSlide.appendChild(ul);
+    });
+  });
+}());
+</script>
